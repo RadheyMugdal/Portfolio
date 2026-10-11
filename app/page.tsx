@@ -1,5 +1,6 @@
 import Blogs from "@/components/home/Blog";
 import BookCall from "@/components/home/BookCall";
+import Games from "@/components/home/Games";
 import GithubActivity from "@/components/home/GithubActivity";
 import Introduction from "@/components/home/Introduction";
 import Projects from "@/components/home/Projects";
@@ -38,6 +39,7 @@ export default async function HomePage() {
       <Stack />
       <WorkExperience />
       <Projects />
+      <Games />
       <GithubActivity />
       <Blogs blogs={blogs} />
       <BookCall />
