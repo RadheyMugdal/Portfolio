@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { cn } from "@/lib/utils";
 import { allBlogs } from "content-collections";
@@ -126,6 +127,7 @@ export default function RootLayout({
             <Toaster />
           </NuqsAdapter>
         </ThemeProvider>
+        <GoogleTagManager gtmId="GTM-NM4664BQ" />
       </body>
     </html>
   );
