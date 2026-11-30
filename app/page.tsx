@@ -38,14 +38,14 @@ export default async function HomePage() {
     .sort((a, b) => b.date.getTime() - a.date.getTime())
     .slice(0, 3);
 
-  const sections = [
-    <WorkExperience key="experience" />,
-    <Stack key="stack" />,
-    <Projects key="projects" />,
-    <Games key="games" />,
-    <GithubActivity key="github" />,
-    <Blogs key="blogs" blogs={blogs} />,
-    <BookCall key="bookcall" />,
+  const sections: Array<{ node: React.ReactNode; bleed?: boolean }> = [
+    { node: <WorkExperience key="experience" /> },
+    { node: <Stack key="stack" /> },
+    { node: <Projects key="projects" /> },
+    { node: <Games key="games" /> },
+    { node: <GithubActivity key="github" /> },
+    { node: <Blogs key="blogs" blogs={blogs} /> },
+    { node: <BookCall key="bookcall" />, bleed: true },
   ];
 
   return (
@@ -61,9 +61,10 @@ export default async function HomePage() {
       {sections.map((section, idx) => (
         <SectionBand
           key={idx}
+          className={section.bleed ? "p-0 sm:p-0" : undefined}
           showBottomCrosshairs={idx < sections.length - 1}
         >
-          {section}
+          {section.node}
         </SectionBand>
       ))}
     </PageContainer>

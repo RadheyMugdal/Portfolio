@@ -76,7 +76,7 @@ const Introduction = () => {
           <PixelCover />
 
           <div className="pointer-events-none absolute right-4 bottom-3 flex items-center gap-2 font-mono text-[11px] text-muted-foreground sm:right-6">
-            <span>BLR, IN</span>
+            <span>IN</span>
             <span aria-hidden="true">·</span>
             <LocalClock />
           </div>
@@ -114,14 +114,12 @@ const Introduction = () => {
                 <span className="inline sm:hidden">Email</span>
                 <span className="relative inline-flex size-3.5 items-center justify-center">
                   <IconCopy
-                    className={`size-3.5 transition-all duration-200 ${
-                      copied ? "scale-50 opacity-0" : "scale-100 opacity-100"
-                    }`}
+                    className={`size-3.5 transition-all duration-200 ${copied ? "scale-50 opacity-0" : "scale-100 opacity-100"
+                      }`}
                   />
                   <IconCheck
-                    className={`absolute size-3.5 text-emerald-500 transition-all duration-200 ${
-                      copied ? "scale-100 opacity-100" : "scale-50 opacity-0"
-                    }`}
+                    className={`absolute size-3.5 text-emerald-500 transition-all duration-200 ${copied ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                      }`}
                   />
                 </span>
               </button>
