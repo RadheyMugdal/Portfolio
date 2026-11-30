@@ -1,115 +1,60 @@
-"use client";
-import { IconArrowUpRight } from "@tabler/icons-react";
-import clsx from "clsx";
-import { motion } from "motion/react";
-import Image from "next/image";
+import { IconArrowRight, IconCalendar } from "@tabler/icons-react";
+import { format } from "date-fns";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Badge } from "../ui/badge";
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
 
 type Props = {
   id: string;
-  thumbnailurl: string;
+  thumbnailurl?: string;
   name: string;
   description: string;
-  keywords: string[];
+  keywords?: string[];
+  date?: string;
 };
 
+const BlogCard = ({ id, name, description, date }: Props) => {
+  const formattedDate = date ? format(new Date(date), "MMMM d, yyyy") : null;
 
-const BlogCard = ({
-  id,
-  thumbnailurl,
-  name,
-  description,
-  keywords,
-}: Props) => {
-  const router = useRouter();
   return (
-    <motion.div
-      whileHover={"hover"}
-      initial="rest"
-    >
-    <Card
-      key={id}
-      className="pt-3 overflow-hidden group cursor-pointer flex flex-col h-full"
-      onClick={() => {
-        router.push(`/blogs/${id}`);
-      }}
-    >
-      <div className="w-[calc(100%-24px)] mx-auto h-48 rounded-md overflow-hidden">
-        <Image
-          src={thumbnailurl}
-          width={1028}
-          height={780}
-          alt="mockup"
-          className="w-full group-hover:scale-110 transition-transform duration-400 ease-in-out h-full object-cover"
-        />
-      </div>
-
-      <CardHeader className="px-4">
-        <CardTitle className="text-md font-semibold gap-[3px] flex items-start">
-          <span className="flex-1">{name}</span>
-          <Link href={`/blogs/${id}`}></Link>
-          <BlogCardButton
-            onClick={() => {
-              router.push(`/blogs/${id}`);
-            }}
-          />
-        </CardTitle>
-
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      <CardFooter className="mt-full px-4 mt-auto">
-        <div className="flex gap-1 flex-wrap">
-          {keywords.map((keyword, index) => (
-            <Badge key={index}>{keyword}</Badge>
-          ))}
+    <article className="group py-4">
+      <Link
+        href={`/blogs/${id}`}
+        className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+      >
+        <div className="min-w-0 flex-1 space-y-1">
+          <h3 className="text-lg font-semibold leading-tight text-foreground transition-colors group-hover:text-foreground/80">
+            {name}
+          </h3>
+          <p className="line-clamp-2 text-sm text-muted-foreground">
+            {description}
+          </p>
+          {formattedDate && (
+            <time
+              dateTime={date}
+              className="hidden items-center gap-1.5 pt-0.5 text-xs text-muted-foreground sm:inline-flex"
+            >
+              <IconCalendar className="size-3.5" />
+              <span>{formattedDate}</span>
+            </time>
+          )}
         </div>
-      </CardFooter>
-    </Card>
-    </motion.div>
-  );
-};
 
-const arrowVariants = {
-  rest: {
-    x: 0,
-    y: 0,
-  },
-  hover: {
-    x: 6,
-    y: -6,
-    transition: {
-      duration: 0.3,
-      ease: "easeInOut" as const,
-    },
-  },
-};
-
-type BlogCardButtonProps = {
-  className?: string;
-  onClick?: () => void;
-};
-
-const BlogCardButton = ({
-  className,
-  onClick,
-}: BlogCardButtonProps) => {
-  return (
-    <motion.button
-      className={clsx(className, "overflow-hidden cursor-pointer")}
-      onClick={onClick}
-      variants={arrowVariants}
-    >
-      <IconArrowUpRight className="size-6 will-change-transform will-change-opacity" />
-    </motion.button>
+        <div className="flex items-center justify-between gap-4 sm:contents">
+          {formattedDate && (
+            <time
+              dateTime={date}
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:hidden"
+            >
+              <IconCalendar className="size-3.5" />
+              <span>{formattedDate}</span>
+            </time>
+          )}
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground transition-colors group-hover:text-foreground">
+            <span>Read more</span>
+            <IconArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </Link>
+    </article>
   );
 };
 

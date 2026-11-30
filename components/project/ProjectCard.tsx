@@ -1,88 +1,90 @@
+import type { ProjectItem } from "@/data/projects";
+import { TECH_ICONS } from "@/lib/tech-icons";
 import { IconArrowUpRight, IconBrandGithub, IconWorld } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 import { Button } from "../ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle
+  CardTitle,
 } from "../ui/card";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
-
-type Props = {
-  id: string;
-  name: string;
-  thumbnailUrl: string;
-  description: string;
-  githubUrl: string;
-  webUrl: string;
-  tech_stack: {
-    name: string;
-    icon: React.ReactNode;
-  }[];
-};
 
 const ProjectCard = ({
   description,
   githubUrl,
-  id,
   name,
   tech_stack,
   webUrl,
   thumbnailUrl,
-}: Props) => {
+}: ProjectItem) => {
   return (
-    <Card key={id} className=" pt-3 group overflow-hidden">
-      <div className=" w-[calc(100%-24px)] rounded-md overflow-hidden mx-auto h-[200px]  relative">
+    <Card className="group h-full gap-4 overflow-hidden p-3 transition-colors duration-200 hover:border-foreground/20">
+      <Link
+        href={webUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/40 bg-muted/30"
+      >
         <Image
           src={thumbnailUrl}
           fill
-          alt="mockup"
-          className=" group-hover:scale-110 transition-transform duration-400 ease-in-out object-cover"
+          sizes="(max-width: 768px) 100vw, 340px"
+          alt={`${name} preview`}
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
-      </div>
-      <div className=" flex flex-col flex-1 justify-between  gap-4">
-        <CardHeader className=" px-4 space-y-1">
-          <CardTitle className=" text-xl flex items-center justify-between">
+      </Link>
+
+      <div className="flex flex-1 flex-col justify-between gap-4 px-1 pb-1">
+        <CardHeader className="space-y-1.5 p-0">
+          <CardTitle className="text-lg font-semibold tracking-tight">
             {name}
           </CardTitle>
-          <CardDescription>{description}</CardDescription>
+          <CardDescription className="line-clamp-3 text-sm leading-relaxed">
+            {description}
+          </CardDescription>
         </CardHeader>
-        <CardContent className="px-4">
-          <div className="space-y-3">
-            <p className="text-sm font-medium opacity-muted-foreground">
+
+        <CardContent className="space-y-4 p-0">
+          <div className="space-y-2">
+            <p className="text-xs font-medium text-muted-foreground">
               Tech stack
             </p>
-            <div className="flex gap-1 flex- wrap">
-              {tech_stack.map((tech) => (
-                <Tooltip key={tech.name}>
-                  <TooltipTrigger asChild>
-                    <div className="size-9 rounded-md bg-muted/50 p-1.5 flex items-center justify-center hover:bg-muted hover:scale-110 transition-all duration-200 cursor-pointer border border-border/50 hover:border-border">
-                      {tech.icon}
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">{tech.name}</TooltipContent>
-                </Tooltip>
-              ))}
+            <div className="flex flex-wrap gap-1.5">
+              {tech_stack.map((tech) => {
+                const renderIcon = TECH_ICONS[tech];
+                return (
+                  <Tooltip key={tech}>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex size-8 items-center justify-center rounded-md border border-border/60 bg-muted/50 transition-colors hover:border-border hover:bg-muted">
+                        {renderIcon?.({ className: "size-4" })}
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">{tech}</TooltipContent>
+                  </Tooltip>
+                );
+              })}
             </div>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <Link href={githubUrl} target="_blank">
-              <Button variant={"secondary"} className=" w-full">
-                <IconBrandGithub />
-                Github
-              </Button>
-            </Link>
-            <Link href={webUrl} target="_blank">
-              <Button className="group/button w-full">
-                <IconWorld />
-                Visit
-                <IconArrowUpRight className="group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 transition-transform duration-300" />
-              </Button>
-            </Link>
+
+          <div className="grid grid-cols-2 gap-2">
+            <Button asChild variant="secondary" size="sm" className="w-full">
+              <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
+                <IconBrandGithub className="size-4" />
+                <span>Github</span>
+              </Link>
+            </Button>
+
+            <Button asChild size="sm" className="group/btn w-full">
+              <Link href={webUrl} target="_blank" rel="noopener noreferrer">
+                <IconWorld className="size-4" />
+                <span>Visit</span>
+                <IconArrowUpRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </Link>
+            </Button>
           </div>
         </CardContent>
       </div>

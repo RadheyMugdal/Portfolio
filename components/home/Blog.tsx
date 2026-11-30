@@ -1,75 +1,49 @@
 "use client";
-import { Button } from "../ui/button"
-import BlogCard from "../blog/BlogCard"
-import { type Blog } from "content-collections";
-import Link from "next/link"
-import { motion } from "motion/react"
 
-const fadeUpVariant = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            duration: 0.6,
-            ease: [0.25, 0.1, 0.25, 1] as const,
-        }
-    }
-}
+import { revealVariants, staggerVariants, VIEWPORT_ONCE } from "@/lib/motion";
+import type { Blog } from "content-collections";
+import { motion } from "motion/react";
+import Link from "next/link";
+import BlogCard from "../blog/BlogCard";
+import { SectionHeader } from "../layout/PageContainer";
+import { Button } from "../ui/button";
 
 const Blogs = ({ blogs }: { blogs: Blog[] }) => {
-    return (
-        <motion.div
-            className="max-w-2xl space-y-8 mx-4 md:mx-auto"
-        >
-            <div className="space-y-4">
-                <motion.h3
-                    className="text-xl font-semibold"
-                    variants={fadeUpVariant}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                >
-                    Blogs
-                </motion.h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {
-                        blogs.map((blog, index) => (
-                            <motion.div
-                                key={blog._meta.path}
-                                variants={fadeUpVariant}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, margin: "-100px" }}
-                                transition={{ delay: index * 0.1 }}
-                            >
-                                <BlogCard
-                                    id={blog._meta.path}
-                                    name={blog.title}
-                                    description={blog.description}
-                                    keywords={blog.keywords}
-                                    date={blog.date.toISOString()}
-                                    thumbnailurl={blog.thumbnail}
-                                />
-                            </motion.div>
-                        ))
-                    }
-                </div>
-            </div>
-            <motion.div
-                className="flex items-center justify-center"
-                variants={fadeUpVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-            >
-                <Link href="/blogs" >
-                    <Button variant={"outline"} >
-                        See all Blogs
-                    </Button>
-                </Link>
-            </motion.div>
-        </motion.div>
-    )
-}
+  return (
+    <motion.section
+      aria-label="Blog"
+      className="space-y-2"
+      variants={staggerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+    >
+      <motion.div variants={revealVariants}>
+        <SectionHeader title="Blog" />
+      </motion.div>
 
-export default Blogs
+      <div className="divide-y divide-border/70">
+        {blogs.map((blog) => (
+          <motion.div key={blog._meta.path} variants={revealVariants}>
+            <BlogCard
+              id={blog._meta.path}
+              name={blog.title}
+              description={blog.description}
+              keywords={blog.keywords}
+              date={blog.date.toISOString()}
+              thumbnailurl={blog.thumbnail}
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div variants={revealVariants} className="flex justify-center pt-2">
+        <Button asChild variant="outline" size="sm">
+          <Link href="/blogs">Show all blogs</Link>
+        </Button>
+      </motion.div>
+    </motion.section>
+  );
+};
+
+export default Blogs;

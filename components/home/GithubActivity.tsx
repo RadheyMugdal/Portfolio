@@ -1,45 +1,47 @@
 "use client";
 
+import { revealVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import { motion } from "motion/react";
-import { useTheme } from 'next-themes';
-import { GitHubCalendar } from 'react-github-calendar';
+import { useTheme } from "next-themes";
+import { useSyncExternalStore } from "react";
+import { GitHubCalendar } from "react-github-calendar";
+import { SectionHeader } from "../layout/PageContainer";
 
-const fadeUpVariant = {
-    hidden: { opacity: 0,filter:'blur(10px)' },
-    visible: {
-        opacity: 1,
-        filter:'blur(0px)',
-        transition: {
-            duration: 0.6,
-            ease: [0.25, 0.1, 0.25, 1] as const,
-        }
-    }
-}
+const emptySubscribe = () => () => {};
 
 const GithubActivity = () => {
-    const { theme } = useTheme();
-    return (
-        <motion.div
-            className="max-w-2xl mx-4 md:mx-auto"
-            variants={fadeUpVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-        >
-            <div className="space-y-8">
-                <h3 className="text-xl font-semibold">
-                    Github Activity
-                </h3>
-                <div>
-                    <GitHubCalendar
-                        username="radheymugdal"
-                        blockSize={8.7}
-                        colorScheme={theme === 'dark' ? 'dark' : 'light'}
-                    />
-                </div>
-            </div>
-        </motion.div>
-    )
-}
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
-export default GithubActivity
+  return (
+    <motion.section
+      aria-label="GitHub Activity"
+      className="space-y-3"
+      variants={revealVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+    >
+      <SectionHeader title="GitHub Activity" />
+
+      <div className="overflow-x-auto pb-1">
+        {mounted ? (
+          <GitHubCalendar
+            username="radheymugdal"
+            blockSize={9.2}
+            blockMargin={3}
+            colorScheme={resolvedTheme === "light" ? "light" : "dark"}
+          />
+        ) : (
+          <div className="h-[112px] w-full animate-pulse rounded-md bg-muted/40" />
+        )}
+      </div>
+    </motion.section>
+  );
+};
+
+export default GithubActivity;

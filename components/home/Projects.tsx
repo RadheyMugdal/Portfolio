@@ -1,73 +1,44 @@
 "use client";
+
 import { projects as projectData } from "@/data/projects";
+import { revealVariants, staggerVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import { motion } from "motion/react";
 import Link from "next/link";
+import { SectionHeader } from "../layout/PageContainer";
 import ProjectCard from "../project/ProjectCard";
 import { Button } from "../ui/button";
 
-const projects = projectData.slice(0, 2)
-
-const fadeUpVariant = {
-    hidden: {  opacity: 0,filter:'blur(10px)' },
-    visible: {
-        opacity: 1,
-        filter:'blur(0px)',
-        transition: {
-            duration: 0.6,
-            ease: [0.25, 0.1, 0.25, 1] as const,
-        }
-    }
-}
+const featuredProjects = projectData.slice(0, 2);
 
 const Projects = () => {
-    return (
-        <motion.div
-            className="max-w-2xl space-y-8 mx-4 md:mx-auto"
-        >
-            <div className="space-y-4">
-                <motion.h3
-                    className="text-xl font-semibold"
-                    variants={fadeUpVariant}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                >
-                    Projects
-                </motion.h3>
-                <motion.div
-                    className="grid grid-cols-1 md:grid-cols-2 gap-8"
-                >
-                    {
-                        projects.map((project, index) => (
-                            <motion.div
-                                key={project.id}
-                                variants={fadeUpVariant}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, margin: "-100px" }}
-                                transition={{ delay: index * 0.1 }}
-                            >
-                                <ProjectCard {...project} />
-                            </motion.div>
-                        ))
-                    }
-                </motion.div>
-            </div>
-            <motion.div
-                className="flex items-center justify-center"
-                variants={fadeUpVariant}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-            >
-                <Link href="/projects" >
-                    <Button variant={"outline"} className="">
-                        See all Projects
-                    </Button>
-                </Link>
-            </motion.div>
-        </motion.div>
-    )
-}
+  return (
+    <motion.section
+      aria-label="Projects"
+      className="space-y-4"
+      variants={staggerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+    >
+      <motion.div variants={revealVariants}>
+        <SectionHeader title="Projects" />
+      </motion.div>
 
-export default Projects
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {featuredProjects.map((project) => (
+          <motion.div key={project.id} variants={revealVariants} className="h-full">
+            <ProjectCard {...project} />
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div variants={revealVariants} className="flex justify-center pt-2">
+        <Button asChild variant="outline" size="sm">
+          <Link href="/projects">Show all projects</Link>
+        </Button>
+      </motion.div>
+    </motion.section>
+  );
+};
+
+export default Projects;

@@ -6,6 +6,11 @@ import Introduction from "@/components/home/Introduction";
 import Projects from "@/components/home/Projects";
 import Stack from "@/components/home/Stack";
 import WorkExperience from "@/components/home/WorkExperience";
+import {
+  FrameCrosshair,
+  PageContainer,
+  SectionBand,
+} from "@/components/layout/PageContainer";
 import { allBlogs } from "content-collections";
 import type { Metadata } from "next";
 
@@ -29,21 +34,38 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const blogs = await allBlogs
+  const blogs = [...allBlogs]
     .sort((a, b) => b.date.getTime() - a.date.getTime())
-    .slice(0, 2);
+    .slice(0, 3);
+
+  const sections = [
+    <WorkExperience key="experience" />,
+    <Stack key="stack" />,
+    <Projects key="projects" />,
+    <Games key="games" />,
+    <GithubActivity key="github" />,
+    <Blogs key="blogs" blogs={blogs} />,
+    <BookCall key="bookcall" />,
+  ];
 
   return (
-    <div className="relative space-y-12 max-w-3xl  mx-auto ">
-      <Introduction />
-      <Stack />
-      <WorkExperience />
-      <Projects />
-      <Games />
-      <GithubActivity />
-      <Blogs blogs={blogs} />
-      <BookCall />
-      {/* <NavBar /> */}
-    </div>
+    <PageContainer
+      className="flex-1"
+      innerClassName="px-0 sm:px-0 divide-y divide-border/70"
+    >
+      <div className="relative">
+        <Introduction />
+        <FrameCrosshair className="bottom-0 left-0 -translate-x-[calc(50%+0.5px)] translate-y-[calc(50%+0.5px)]" />
+        <FrameCrosshair className="bottom-0 right-0 translate-x-[calc(50%+0.5px)] translate-y-[calc(50%+0.5px)]" />
+      </div>
+      {sections.map((section, idx) => (
+        <SectionBand
+          key={idx}
+          showBottomCrosshairs={idx < sections.length - 1}
+        >
+          {section}
+        </SectionBand>
+      ))}
+    </PageContainer>
   );
 }

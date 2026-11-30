@@ -1,149 +1,154 @@
 "use client";
 
-import { IconBoxMultiple, IconFileText, IconMenu2, IconSearch, IconX } from "@tabler/icons-react";
-import { motion } from 'motion/react';
-import Image from "next/image";
+import { MOTION_EASE } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+import { IconMenu2, IconSearch, IconX } from "@tabler/icons-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { CommandPalette } from "../global/CommandPalette";
+import {
+  CommandPalette,
+  OPEN_COMMAND_PALETTE_EVENT,
+  type SearchBlogEntry,
+} from "../global/CommandPalette";
+import { PageContainer } from "../layout/PageContainer";
 import { ThemeToggleButton } from "../ui/mode-toggle";
 
 const navItems = [
-    { name: "Projects", href: "/projects", icon: IconBoxMultiple },
-    { name: "Blogs", href: "/blogs", icon: IconFileText },
+  { name: "Home", href: "/" },
+  { name: "Projects", href: "/projects" },
+  { name: "Blogs", href: "/blogs" },
+  { name: "Resume", href: "/resume" },
+  { name: "Contact", href: "/contact" },
 ];
 
+const Header = ({ blogs = [] }: { blogs?: SearchBlogEntry[] }) => {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-const entryVariants = {
-    hidden: {
+  const openPalette = () => {
+    window.dispatchEvent(new CustomEvent(OPEN_COMMAND_PALETTE_EVENT));
+  };
 
-        opacity: 0,
-        filter: 'blur(10px)'
-    },
-    visible: {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        transition: {
-            duration: 0.6,
-            ease: [0.25, 0.1, 0.25, 1] as const,
-        },
-    },
-};
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <PageContainer innerClassName="flex h-14 items-center justify-between gap-4">
+        <nav
+          aria-label="Primary"
+          className="hidden sm:flex items-center gap-6 text-sm font-medium"
+        >
+          {navItems.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "transition-colors",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
 
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-        },
-    },
-};
+        <Link
+          href="/"
+          className="text-sm font-semibold tracking-tight text-foreground sm:hidden"
+        >
+          Radhey Mugdal
+        </Link>
 
-const Header = () => {
-    const pathname = usePathname();
-    const [open, setOpen] = useState(false);
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open search (Ctrl+K)"
+            className="hidden sm:inline-flex h-8 items-center gap-2 rounded-full border border-border/80 bg-muted/30 px-3 text-xs text-muted-foreground transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground"
+          >
+            <IconSearch className="size-3.5" />
+            <kbd className="inline-flex h-4 items-center rounded bg-background/80 px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+              ⌘K
+            </kbd>
+          </button>
 
-    return (
-        <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="fixed  max-w-3xl mx-auto top-0  md:px-8 left-0 right-0 z-50 bg-background   ">
-            <div className=" h-16 px-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label="Open search"
+            className="inline-flex sm:hidden size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <IconSearch className="size-4" />
+          </button>
 
-                {/* MOBILE MENU BUTTON */}
-                <button
-                    className="md:hidden p-2"
-                    onClick={() => setOpen(!open)}
-                >
-                    {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
-                </button>
+          <ThemeToggleButton variant="circle" className="size-8" />
 
-                {/* DESKTOP NAV */}
-                <div className="flex items-center gap-8">
-                    <Link href="/">
-                        <motion.div
-                            variants={entryVariants}
-                        >
-                            <Image src="/logo.png" alt="logo" width={40} height={40} className="dark:invert" />
-                        </motion.div>
-                    </Link>
-                    <ul className="hidden md:flex items-center gap-4">
-
-                        {navItems.map((item) => {
-                            const active = pathname === item.href;
-
-                            return (
-                                <motion.li key={item.href}
-                                    variants={entryVariants}
-                                    className="relative group">
-                                    <a
-                                        href={item.href}
-                                        className={`flex items-center gap-1.5 text-sm  transition-opacity
-                    ${active ? "opacity-100" : "opacity-70 group-hover:opacity-100"}
-                  `}
-                                    >
-                                        {item.name}
-                                    </a>
-
-                                </motion.li>
-                            );
-                        })}
-                    </ul>
-                </div>
-
-
-                <div className="flex items-center gap-4">
-
-                    <motion.button
-                        variants={entryVariants}
-                        className="hidden md:flex items-center gap-2 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md hover:bg-muted transition-colors"
-                        onClick={() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true }))}
-                    >
-                        <IconSearch size={14} />
-                        <span>Search...</span>
-                        <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                            <span className="text-xs">⌘</span>K
-                        </kbd>
-                    </motion.button>
-                    <motion.div variants={entryVariants} initial="hidden" animate="visible">
-                        <ThemeToggleButton variant="polygon" />
-                    </motion.div>
-                </div>
-                {/* TOGGLE ON RIGHT */}
-            </div>
-
-            {/* MOBILE DROPDOWN */}
-            {open && (
-                <div className="md:hidden bg-white/70 dark:bg-black/40 backdrop-blur-xl border-b px-6 py-3">
-                    <ul className="flex flex-col gap-4">
-                        {navItems.map((item) => {
-                            const Icon = item.icon;
-                            const active = pathname === item.href;
-
-                            return (
-                                <a
-                                    key={item.href}
-                                    target="_blank"
-                                    href={item.href}
-                                    onClick={() => setOpen(false)}
-                                    className={`flex items-center gap-2 text-sm font-medium transition
-                    ${active ? "opacity-100" : "opacity-70 hover:opacity-100"}
-                  `}
-                                >
-                                    <Icon size={18} />
-                                    {item.name}
-                                </a>
-                            );
-                        })}
-                    </ul>
-                </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex sm:hidden size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            {mobileOpen ? (
+              <IconX className="size-4" />
+            ) : (
+              <IconMenu2 className="size-4" />
             )}
-            <CommandPalette />
-        </motion.div>
-    );
+          </button>
+        </div>
+      </PageContainer>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE }}
+            className="overflow-hidden border-t border-border/70 bg-background/95 backdrop-blur sm:hidden"
+          >
+            <PageContainer innerClassName="flex flex-col py-3 gap-1">
+              {navItems.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "rounded-md px-2.5 py-2 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-muted text-foreground"
+                        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
+            </PageContainer>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+      <CommandPalette blogs={blogs} />
+    </header>
+  );
 };
 
 export default Header;

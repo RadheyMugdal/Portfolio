@@ -20,7 +20,10 @@ const blog = defineCollection({
         [
           rehypePrettyCode,
           {
-            theme: 'github-dark',
+            theme: {
+              light: 'github-light',
+              dark: 'github-dark',
+            },
             keepBackground: false,
           },
         ],

@@ -9,7 +9,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-hanken);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -49,148 +49,28 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@layer utilities {
-
-  /* -------------------------------
-   Global Typography Improvements
--------------------------------- */
-  .prose {
-    @apply leading-8;
-  }
-
-  .prose h1 {
-    @apply text-4xl mt-8 mb-2 font-semibold tracking-tight;
-  }
-
-  /* Section Spacing */
-  .prose h2 {
-    @apply mt-8 mb-2 text-3xl font-semibold;
-  }
-
-  .prose h3 {
-    @apply mt-4 mb-2 text-2xl font-semibold;
-  }
-
-  .prose h4 {
-    @apply mt-4 mb-2 text-xl font-medium;
-  }
-
-  /* Paragraphs */
-  .prose p {
-    @apply text-base leading-8;
-  }
-
-  /* Links */
-  .prose a {
-    @apply text-indigo-400 hover:text-indigo-300 underline underline-offset-4;
-  }
-
-  /* -------------------------------
-   Blockquote
--------------------------------- */
-  .prose blockquote {
-    @apply border-l-4 pl-6 py-1 italic my-4;
-  }
-
-  .prose blockquote p {
-    @apply my-4
-  }
-
-  /* -------------------------------
-   Code Blocks
--------------------------------- */
-  .pre-wrapper {
-    @apply my-6 border rounded-xl overflow-hidden;
-  }
-
-  .code-header {
-    @apply px-4 py-2 text-sm font-medium flex items-center justify-between;
-  }
-
-  .code-header .lang {
-    @apply uppercase text-[11px] tracking-wider;
-  }
-
-  .code-header .dot {
-    @apply w-3 h-3 rounded-full;
-  }
-
-  .pre-wrapper pre {
-    @apply p-4 overflow-x-auto text-sm leading-7;
-  }
-
-  /* Inline code */
-  .prose code {
-    @apply px-1.5 py-0.5 rounded-md text-sm;
-  }
-
-  .prose ul li {
-    @apply my-0 leading-8
-  }
-
-  /* -------------------------------
-   Tables
--------------------------------- */
-  .prose table {
-    @apply w-full border-collapse text-left;
-  }
-
-  .prose th {
-    @apply border-b py-3 font-semibold;
-  }
-
-  .prose td {
-    @apply border-b py-3;
-  }
-
-  /* -------------------------------
-   Images
--------------------------------- */
-  .prose img {
-    @apply rounded-xl shadow-lg my-6;
-  }
-
-  .prose figure {
-    @apply text-center text-sm;
-  }
-
-  .prose hr {
-    @apply my-8
-  }
-
-  /* -------------------------------
-   Headings Anchors (#)
--------------------------------- */
-  .prose h2:hover .anchor,
-  .prose h3:hover .anchor,
-  .prose h4:hover .anchor {
-    opacity: 1;
-  }
-
-  .anchor {
-    @apply ml-2 opacity-0 cursor-pointer;
-  }
-
-}
-
 :root {
+  color-scheme: light;
   --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --pattern-fg: oklch(0 0 0 / 7%);
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.14 0 0);
+  --card: oklch(0.972 0 0);
+  --card-foreground: oklch(0.14 0 0);
+  --popover: oklch(0.995 0 0);
+  --popover-foreground: oklch(0.14 0 0);
+  --primary: oklch(0.16 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.18 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.16 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0 0 0 / 10%);
+  --input: oklch(0 0 0 / 13%);
+  --ring: oklch(0.55 0 0);
   --chart-1: oklch(0.809 0.105 251.813);
   --chart-2: oklch(0.623 0.214 259.815);
   --chart-3: oklch(0.546 0.245 262.881);
@@ -204,42 +84,134 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --pattern-fg: oklch(1 0 0 / 7%);
+  --background: oklch(0.125 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.165 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.165 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.14 0 0);
+  --secondary: oklch(0.21 0 0);
+  --secondary-foreground: oklch(0.94 0 0);
+  --muted: oklch(0.20 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: oklch(0.96 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.809 0.105 251.813);
   --chart-2: oklch(0.623 0.214 259.815);
   --chart-3: oklch(0.546 0.245 262.881);
   --chart-4: oklch(0.488 0.243 264.376);
   --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar: oklch(0.165 0 0);
+  --sidebar-foreground: oklch(0.96 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-primary-foreground: oklch(0.96 0 0);
+  --sidebar-accent: oklch(0.21 0 0);
+  --sidebar-accent-foreground: oklch(0.96 0 0);
+  --sidebar-border: oklch(1 0 0 / 9%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer utilities {
+  .bg-hatched {
+    background-image: repeating-linear-gradient(
+      315deg,
+      var(--pattern-fg) 0,
+      var(--pattern-fg) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 10px 10px;
+  }
+
+  .prose {
+    @apply text-foreground/85 leading-7;
+  }
+
+  .prose h1 {
+    @apply mt-8 mb-3 text-2xl sm:text-3xl font-semibold tracking-tight text-foreground;
+  }
+
+  .prose h2 {
+    @apply mt-10 mb-3 text-xl sm:text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  .prose h3 {
+    @apply mt-7 mb-2 text-lg sm:text-xl font-medium tracking-tight text-foreground;
+  }
+
+  .prose h4 {
+    @apply mt-5 mb-2 text-base font-medium text-foreground;
+  }
+
+  .prose p {
+    @apply text-[15px] sm:text-base leading-7 text-foreground/80;
+  }
+
+  .prose a {
+    @apply font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground;
+  }
+
+  .prose blockquote {
+    @apply my-6 border-l-2 border-border pl-4 italic text-muted-foreground;
+  }
+
+  .prose pre {
+    @apply my-6 overflow-x-auto rounded-lg border border-border bg-card p-4 font-mono text-[13px] leading-6;
+  }
+
+  .prose code {
+    @apply rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+  }
+
+  .prose pre code {
+    @apply border-0 bg-transparent p-0 text-inherit;
+  }
+
+  .prose code[data-theme*=" "],
+  .prose code[data-theme*=" "] span {
+    color: var(--shiki-light);
+  }
+
+  .dark .prose code[data-theme*=" "],
+  .dark .prose code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+  }
+
+  .prose ul li,
+  .prose ol li {
+    @apply my-1 text-[15px] sm:text-base leading-7 text-foreground/80;
+  }
+
+  .prose table {
+    @apply my-6 w-full border-collapse text-left text-sm;
+  }
+
+  .prose th {
+    @apply border-b border-border py-2.5 font-medium text-foreground;
+  }
+
+  .prose td {
+    @apply border-b border-border/60 py-2.5 text-foreground/80;
+  }
+
+  .prose img {
+    @apply my-6 rounded-lg border border-border;
+  }
+
+  .prose hr {
+    @apply my-8 border-border/60;
+  }
 }
 
 @layer base {
@@ -249,225 +221,14 @@
 
   html {
     scroll-behavior: smooth;
-    @apply font-sans;
+    @apply font-sans antialiased;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-foreground selection:text-background;
   }
 
-  /* -------------------------------
-   Entry Animations
--------------------------------- */
-  .scroll-entry {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .scroll-entry.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Entry from left */
-  .scroll-entry-left {
-    opacity: 0;
-    transform: translateX(-60px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .scroll-entry-left.is-visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* Entry from right */
-  .scroll-entry-right {
-    opacity: 0;
-    transform: translateX(60px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .scroll-entry-right.is-visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* Scale and fade entry */
-  .scroll-entry-scale {
-    opacity: 0;
-    transform: scale(0.9);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .scroll-entry-scale.is-visible {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  /* Reveal from bottom with blur */
-  .scroll-entry-blur {
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(8px);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform, filter;
-  }
-
-  .scroll-entry-blur.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-
-  /* Staggered children animations */
-  .scroll-entry-stagger > * {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .scroll-entry-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(2) { transition-delay: 100ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(3) { transition-delay: 200ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(4) { transition-delay: 300ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(5) { transition-delay: 400ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(6) { transition-delay: 500ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(7) { transition-delay: 600ms; }
-  .scroll-entry-stagger.is-visible > *:nth-child(8) { transition-delay: 700ms; }
-
-  .scroll-entry-stagger.is-visible > * {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Page load animations */
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeInScale {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes slideInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .animate-fade-in-scale {
-    animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .animate-slide-in-left {
-    animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .animate-slide-in-right {
-    animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  /* Animation delays */
-  .delay-100 { animation-delay: 100ms; }
-  .delay-200 { animation-delay: 200ms; }
-  .delay-300 { animation-delay: 300ms; }
-  .delay-400 { animation-delay: 400ms; }
-  .delay-500 { animation-delay: 500ms; }
-  .delay-600 { animation-delay: 600ms; }
-
-  /* -------------------------------
-   Command Palette
--------------------------------- */
-  /* Command dialog backdrop */
-  [data-state="open"] > [role="dialog"] {
-    animation: commandDialogIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes commandDialogIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95) translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  /* Command item hover animation */
-  [cmdk-item] {
-    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [cmdk-item][data-selected="true"] {
-    transform: translateX(4px);
-  }
-
-  /* Search icon pulse animation */
-  .search-icon-pulse {
-    animation: searchPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  @keyframes searchPulse {
-    0%, 100% {
-      opacity: 0.5;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-
-  /* Command input focus ring */
   [cmdk-input] {
-    transition: all 0.2s ease;
     outline: none !important;
   }
 
@@ -480,51 +241,14 @@
     border-bottom: 1px solid var(--border);
   }
 
-  /* Keyboard shortcut badge */
   kbd {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 500;
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
     background: var(--muted);
     color: var(--muted-foreground);
     border: 1px solid var(--border);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-    transition: all 0.15s ease;
-  }
-
-  kbd:hover {
-    background: var(--accent);
-    color: var(--accent-foreground);
-  }
-
-  /* Floating action button for mobile */
-  .fab-button {
-    animation: fabIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes fabIn {
-    from {
-      opacity: 0;
-      transform: scale(0.8) translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  .fab-button:hover {
-    animation: fabPulse 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes fabPulse {
-    0%, 100% {
-      transform: scale(1.05);
-    }
-    50% {
-      transform: scale(1.1);
-    }
   }
 }
