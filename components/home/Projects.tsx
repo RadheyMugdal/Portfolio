@@ -8,13 +8,13 @@ import { SectionHeader } from "../layout/PageContainer";
 import ProjectCard from "../project/ProjectCard";
 import { Button } from "../ui/button";
 
-const featuredProjects = projectData.slice(0, 2);
+const featuredProjects = projectData.slice(0, 3);
 
 const Projects = () => {
   return (
     <motion.section
       aria-label="Projects"
-      className="space-y-4"
+      className="space-y-2"
       variants={staggerVariants}
       initial="hidden"
       whileInView="visible"
@@ -24,9 +24,9 @@ const Projects = () => {
         <SectionHeader title="Projects" />
       </motion.div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="divide-y divide-border/70">
         {featuredProjects.map((project) => (
-          <motion.div key={project.id} variants={revealVariants} className="h-full">
+          <motion.div key={project.id} variants={revealVariants}>
             <ProjectCard {...project} />
           </motion.div>
         ))}

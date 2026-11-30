@@ -1,17 +1,6 @@
 import type { ProjectItem } from "@/data/projects";
-import { TECH_ICONS } from "@/lib/tech-icons";
-import { IconArrowUpRight, IconBrandGithub, IconWorld } from "@tabler/icons-react";
-import Image from "next/image";
+import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
 import Link from "next/link";
-import { Button } from "../ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 const ProjectCard = ({
   description,
@@ -19,76 +8,62 @@ const ProjectCard = ({
   name,
   tech_stack,
   webUrl,
-  thumbnailUrl,
 }: ProjectItem) => {
   return (
-    <Card className="group h-full gap-4 overflow-hidden p-3 transition-colors duration-200 hover:border-foreground/20">
-      <Link
-        href={webUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/40 bg-muted/30"
-      >
-        <Image
-          src={thumbnailUrl}
-          fill
-          sizes="(max-width: 768px) 100vw, 340px"
-          alt={`${name} preview`}
-          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-        />
-      </Link>
+    <article className="group py-4 first:pt-2 last:pb-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <Link
+            href={webUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-base font-semibold tracking-tight text-foreground transition-colors hover:text-foreground/80"
+          >
+            <span>{name}</span>
+            <IconArrowUpRight className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+          </Link>
 
-      <div className="flex flex-1 flex-col justify-between gap-4 px-1 pb-1">
-        <CardHeader className="space-y-1.5 p-0">
-          <CardTitle className="text-lg font-semibold tracking-tight">
-            {name}
-          </CardTitle>
-          <CardDescription className="line-clamp-3 text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             {description}
-          </CardDescription>
-        </CardHeader>
+          </p>
 
-        <CardContent className="space-y-4 p-0">
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-muted-foreground">
-              Tech stack
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {tech_stack.map((tech) => {
-                const renderIcon = TECH_ICONS[tech];
-                return (
-                  <Tooltip key={tech}>
-                    <TooltipTrigger asChild>
-                      <span className="inline-flex size-8 items-center justify-center rounded-md border border-border/60 bg-muted/50 transition-colors hover:border-border hover:bg-muted">
-                        {renderIcon?.({ className: "size-4" })}
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">{tech}</TooltipContent>
-                  </Tooltip>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {tech_stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-border/60 bg-secondary/40 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
+        </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild variant="secondary" size="sm" className="w-full">
-              <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
-                <IconBrandGithub className="size-4" />
-                <span>Github</span>
-              </Link>
-            </Button>
+        <div className="flex shrink-0 items-center gap-2 pt-0.5 text-xs font-medium text-muted-foreground">
+          <Link
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} source code on GitHub`}
+            className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-background px-2.5 py-1 transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground"
+          >
+            <IconBrandGithub className="size-3.5" />
+            <span>Code</span>
+          </Link>
 
-            <Button asChild size="sm" className="group/btn w-full">
-              <Link href={webUrl} target="_blank" rel="noopener noreferrer">
-                <IconWorld className="size-4" />
-                <span>Visit</span>
-                <IconArrowUpRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-              </Link>
-            </Button>
-          </div>
-        </CardContent>
+          <Link
+            href={webUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${name}`}
+            className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background px-2.5 py-1 transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground"
+          >
+            <span>Live</span>
+            <IconArrowUpRight className="size-3.5" />
+          </Link>
+        </div>
       </div>
-    </Card>
+    </article>
   );
 };
 

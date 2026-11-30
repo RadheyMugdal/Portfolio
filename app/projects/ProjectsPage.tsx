@@ -16,7 +16,7 @@ import { motion } from "motion/react";
 import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 
-const PROJECTS_PER_PAGE = 4;
+const PROJECTS_PER_PAGE = 10;
 
 const ProjectsPage = ({ currentPage }: { currentPage: number }) => {
   useEffect(() => {
@@ -44,7 +44,7 @@ const ProjectsPage = ({ currentPage }: { currentPage: number }) => {
         variants={staggerVariants}
         initial="hidden"
         animate="visible"
-        className="space-y-10"
+        className="space-y-6"
       >
         <motion.div variants={revealVariants}>
           <PageHeader
@@ -53,9 +53,9 @@ const ProjectsPage = ({ currentPage }: { currentPage: number }) => {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="divide-y divide-border/70">
           {currentProjects.map((project) => (
-            <motion.div key={project.id} variants={revealVariants} className="h-full">
+            <motion.div key={project.id} variants={revealVariants}>
               <ProjectCard {...project} />
             </motion.div>
           ))}
