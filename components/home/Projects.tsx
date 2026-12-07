@@ -2,7 +2,7 @@
 
 import { projects as projectData } from "@/data/projects";
 import { revealVariants, staggerVariants, VIEWPORT_ONCE } from "@/lib/motion";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Link from "next/link";
 import { SectionHeader } from "../layout/PageContainer";
 import ProjectCard from "../project/ProjectCard";
@@ -12,7 +12,7 @@ const featuredProjects = projectData.slice(0, 3);
 
 const Projects = () => {
   return (
-    <motion.section
+    <m.section
       aria-label="Projects"
       className="space-y-2"
       variants={staggerVariants}
@@ -20,24 +20,24 @@ const Projects = () => {
       whileInView="visible"
       viewport={VIEWPORT_ONCE}
     >
-      <motion.div variants={revealVariants}>
+      <m.div variants={revealVariants}>
         <SectionHeader title="Projects" />
-      </motion.div>
+      </m.div>
 
       <div className="divide-y divide-border/70">
         {featuredProjects.map((project) => (
-          <motion.div key={project.id} variants={revealVariants}>
+          <m.div key={project.id} variants={revealVariants}>
             <ProjectCard {...project} />
-          </motion.div>
+          </m.div>
         ))}
       </div>
 
-      <motion.div variants={revealVariants} className="flex justify-center pt-2">
+      <m.div variants={revealVariants} className="flex justify-center pt-2">
         <Button asChild variant="outline" size="sm">
           <Link href="/projects">Show all projects</Link>
         </Button>
-      </motion.div>
-    </motion.section>
+      </m.div>
+    </m.section>
   );
 };
 

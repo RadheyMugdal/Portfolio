@@ -27,7 +27,7 @@ import {
   IconCopy,
   IconSend,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import type React from "react";
@@ -170,13 +170,13 @@ const ContactPage = () => {
     >
       {/* Header band */}
       <SectionBand className="py-8 sm:py-10">
-        <motion.div
+        <m.div
           variants={staggerVariants}
           initial="hidden"
           animate="visible"
           className="space-y-4"
         >
-          <motion.div
+          <m.div
             variants={revealVariants}
             className="flex items-center justify-between gap-4"
           >
@@ -188,21 +188,21 @@ const ContactPage = () => {
               <span>Home</span>
             </Link>
             <LocalTime />
-          </motion.div>
+          </m.div>
 
-          <motion.div variants={revealVariants} className="space-y-1.5">
+          <m.div variants={revealVariants} className="space-y-1.5">
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Contact
             </h1>
             <p className="text-sm text-muted-foreground">
               Say hi, pitch something weird to build, or send a role my way.
             </p>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </SectionBand>
 
       {/* Edge-to-edge quick channels grid */}
-      <motion.div
+      <m.div
         variants={revealVariants}
         initial="hidden"
         animate="visible"
@@ -274,11 +274,11 @@ const ContactPage = () => {
 
         <FrameCrosshair className="bottom-0 left-0 -translate-x-[calc(50%+0.5px)] translate-y-[calc(50%+0.5px)]" />
         <FrameCrosshair className="bottom-0 right-0 translate-x-[calc(50%+0.5px)] translate-y-[calc(50%+0.5px)]" />
-      </motion.div>
+      </m.div>
 
       {/* Direct form band */}
       <SectionBand showBottomCrosshairs={false} className="py-8 sm:py-10">
-        <motion.div variants={revealVariants} initial="hidden" animate="visible">
+        <m.div variants={revealVariants} initial="hidden" animate="visible">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -359,7 +359,7 @@ const ContactPage = () => {
               </div>
             </form>
           </Form>
-        </motion.div>
+        </m.div>
       </SectionBand>
     </PageContainer>
   );

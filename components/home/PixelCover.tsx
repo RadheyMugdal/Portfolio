@@ -208,6 +208,17 @@ export default function PixelCover() {
     const observer = new ResizeObserver(setupSize);
     observer.observe(canvas);
 
+    // Stop redrawing while the hero is scrolled out of view (saves CPU, avoids scroll jank).
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        startLoop();
+      } else {
+        running = false;
+        cancelAnimationFrame(rafId);
+      }
+    });
+    visibility.observe(canvas);
+
     canvas.addEventListener("pointermove", handlePointerMove);
     canvas.addEventListener("pointerdown", handlePointerDown);
 
@@ -215,6 +226,7 @@ export default function PixelCover() {
       running = false;
       cancelAnimationFrame(rafId);
       observer.disconnect();
+      visibility.disconnect();
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerdown", handlePointerDown);
     };

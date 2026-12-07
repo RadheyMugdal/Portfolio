@@ -6,11 +6,30 @@ export interface ProjectItem {
   description: string;
   githubUrl: string;
   webUrl: string;
-  thumbnailUrl: string;
-  tech_stack: TechKey[];
+  thumbnailUrl?: string;
+  // Known keys get autocomplete; extra labels (e.g. "Rust") render as plain text.
+  tech_stack: (TechKey | (string & {}))[];
 }
 
 export const projects: ProjectItem[] = [
+  {
+    id: "desktop-pet",
+    name: "Desktop Pet",
+    description:
+      "Cross-platform pixel pet that lives on your desktop: it roams the taskbar, naps when you're away, chases yarn, and nudges you to take breaks with a built-in Pomodoro timer.",
+    githubUrl: "https://github.com/RadheyMugdal/desktop-pet",
+    webUrl: "https://desktop-pet-eta.vercel.app",
+    tech_stack: ["Tauri", "Rust", "JavaScript"],
+  },
+  {
+    id: "switchboard",
+    name: "Switchboard",
+    description:
+      "VS Code extension to sign in to multiple Claude Code accounts and switch between them in one click, with separate logins and history, shared setup, and per-workspace accounts.",
+    githubUrl: "https://github.com/RadheyMugdal/switchboard",
+    webUrl: "https://switchboard-blue.vercel.app",
+    tech_stack: ["TypeScript", "VS Code API", "Node.js"],
+  },
   {
     id: "1",
     name: "Mergewise",

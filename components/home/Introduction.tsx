@@ -2,7 +2,7 @@
 
 import { revealVariants, staggerVariants } from "@/lib/motion";
 import { IconCheck, IconCopy, IconSend } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -58,7 +58,7 @@ const Introduction = () => {
   };
 
   return (
-    <motion.section
+    <m.section
       aria-label="Introduction"
       className="relative"
       variants={staggerVariants}
@@ -85,7 +85,7 @@ const Introduction = () => {
 
       {/* Profile & bio cleanly seated on the main canvas */}
       <div className="px-4 py-8 sm:px-6 sm:py-9">
-        <motion.div variants={revealVariants} className="flex items-center gap-4">
+        <m.div variants={revealVariants} className="flex items-center gap-4">
           <div className="flex size-18 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted/40 p-3 sm:size-20">
             <Image
               src="/logo.png"
@@ -125,18 +125,18 @@ const Introduction = () => {
               </button>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.p
+        <m.p
           variants={revealVariants}
           className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground"
         >
           tldr; learning by building, breaking, and shipping things. full-stack
           dev who loves turning ideas into real, working web apps—obsessed with
           how systems fit together and why they fall apart.
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           variants={revealVariants}
           className="mt-5 flex flex-wrap items-center justify-between gap-4"
         >
@@ -172,9 +172,9 @@ const Introduction = () => {
               </Link>
             </Button>
           </div>
-        </motion.div>
+        </m.div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

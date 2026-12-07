@@ -2,7 +2,7 @@
 
 import { revealVariants, staggerVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import { IconArrowUpRight } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Link from "next/link";
 import { SectionHeader } from "../layout/PageContainer";
 
@@ -25,7 +25,7 @@ const games = [
 
 const Games = () => {
   return (
-    <motion.section
+    <m.section
       aria-label="Games"
       className="space-y-2"
       variants={staggerVariants}
@@ -33,7 +33,7 @@ const Games = () => {
       whileInView="visible"
       viewport={VIEWPORT_ONCE}
     >
-      <motion.div
+      <m.div
         variants={revealVariants}
         className="flex items-baseline justify-between gap-4"
       >
@@ -47,11 +47,11 @@ const Games = () => {
           <span>All games</span>
           <IconArrowUpRight className="size-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
         </Link>
-      </motion.div>
+      </m.div>
 
       <div className="divide-y divide-border/70">
         {games.map((game) => (
-          <motion.div key={game.id} variants={revealVariants}>
+          <m.div key={game.id} variants={revealVariants}>
             <Link
               href={game.playUrl}
               target="_blank"
@@ -72,10 +72,10 @@ const Games = () => {
                 <IconArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-          </motion.div>
+          </m.div>
         ))}
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

@@ -2,7 +2,7 @@
 
 import { revealVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import { TECH_ICONS, type TechKey } from "@/lib/tech-icons";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { SectionHeader } from "../layout/PageContainer";
 
 const skills: TechKey[] = [
@@ -29,7 +29,7 @@ const skills: TechKey[] = [
 
 const Stack = () => {
   return (
-    <motion.section
+    <m.section
       aria-label="Tech stack"
       className="space-y-3"
       variants={revealVariants}
@@ -53,7 +53,7 @@ const Stack = () => {
           );
         })}
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

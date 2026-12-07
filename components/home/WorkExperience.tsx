@@ -2,7 +2,7 @@
 
 import { MOTION_EASE, revealVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import { IconChevronRight } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
 import { SectionHeader } from "../layout/PageContainer";
@@ -50,7 +50,7 @@ const WorkExperience = () => {
   );
 
   return (
-    <motion.section
+    <m.section
       aria-label="Work experience"
       className="space-y-4"
       variants={revealVariants}
@@ -129,7 +129,7 @@ const WorkExperience = () => {
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <CollapsibleContent forceMount asChild>
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -154,7 +154,7 @@ const WorkExperience = () => {
                           ))}
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   </CollapsibleContent>
                 )}
               </AnimatePresence>
@@ -162,7 +162,7 @@ const WorkExperience = () => {
           );
         })}
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 
