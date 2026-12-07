@@ -24,20 +24,16 @@ export const metadata: Metadata = {
   },
 };
 
-const BlogPage = async ({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) => {
-  const params = await searchParams;
-  const page = Number(params.page) || 1;
+// Static: the ?page= param is read on the client (nuqs), so this page can be
+// prerendered and prefetched instead of server-rendered on every visit.
+const BlogPage = () => {
   const blogs = [...allBlogs].sort(
     (a, b) => b.date.getTime() - a.date.getTime()
   );
 
   return (
     <Suspense fallback={<Loader />}>
-      <Blogs blogs={blogs} currentPage={page} />
+      <Blogs blogs={blogs} currentPage={1} />
     </Suspense>
   );
 };

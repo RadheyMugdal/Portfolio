@@ -14,17 +14,12 @@ export const metadata: Metadata = {
   },
 }
 
-const Projects = async ({
-    searchParams,
-}: {
-    searchParams: Promise<{ page?: string }>
-}) => {
-    const params = await searchParams
-    const page = Number(params.page) || 1
-   
+// Static: the ?page= param is read on the client (nuqs), so this page can be
+// prerendered and prefetched instead of server-rendered on every visit.
+const Projects = () => {
     return (
         <Suspense fallback={<Loader/>}>
-            <ProjectsPage currentPage={page} />
+            <ProjectsPage currentPage={1} />
         </Suspense>
     )
 }

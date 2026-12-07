@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "motion/react";
+import { m, useScroll, useSpring } from "motion/react";
 
 export function ReadingProgress() {
   const { scrollYProgress } = useScroll();
@@ -11,7 +11,7 @@ export function ReadingProgress() {
   });
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="fixed top-0 right-0 left-0 z-[60] h-[1.5px] origin-left bg-foreground"

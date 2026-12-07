@@ -1,11 +1,21 @@
 "use client";
 
 import { revealVariants, VIEWPORT_ONCE } from "@/lib/motion";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
-import { GitHubCalendar } from "react-github-calendar";
+import dynamic from "next/dynamic";
 import { SectionHeader } from "../layout/PageContainer";
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[112px] w-full animate-pulse rounded-md bg-muted/40" />
+    ),
+  }
+);
 
 const emptySubscribe = () => () => {};
 
@@ -18,7 +28,7 @@ const GithubActivity = () => {
   );
 
   return (
-    <motion.section
+    <m.section
       aria-label="GitHub Activity"
       className="space-y-3"
       variants={revealVariants}
@@ -40,7 +50,7 @@ const GithubActivity = () => {
           <div className="h-[112px] w-full animate-pulse rounded-md bg-muted/40" />
         )}
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 

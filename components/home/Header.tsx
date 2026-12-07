@@ -3,7 +3,7 @@
 import { MOTION_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconSearch, IconX } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -110,7 +110,7 @@ const Header = ({ blogs = [] }: { blogs?: SearchBlogEntry[] }) => {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav
+          <m.nav
             aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -142,7 +142,7 @@ const Header = ({ blogs = [] }: { blogs?: SearchBlogEntry[] }) => {
                 );
               })}
             </PageContainer>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
 

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/pagination";
 import { revealVariants, staggerVariants } from "@/lib/motion";
 import type { Blog } from "content-collections";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useQueryState } from "nuqs";
 import BlogCard from "./BlogCard";
 
@@ -41,22 +41,22 @@ const Blogs = ({
 
   return (
     <PageContainer className="flex-1" innerClassName="py-8 sm:py-10 space-y-8">
-      <motion.div
+      <m.div
         variants={staggerVariants}
         initial="hidden"
         animate="visible"
         className="space-y-6"
       >
-        <motion.div variants={revealVariants}>
+        <m.div variants={revealVariants}>
           <PageHeader
             title="Blog"
             description="Thoughts, tutorials, and deep dives on software engineering."
           />
-        </motion.div>
+        </m.div>
 
         <div className="divide-y divide-border/70">
           {currentBlogs.map((blog) => (
-            <motion.div key={blog._meta.path} variants={revealVariants}>
+            <m.div key={blog._meta.path} variants={revealVariants}>
               <BlogCard
                 id={blog._meta.path}
                 date={blog.date.toISOString()}
@@ -65,12 +65,12 @@ const Blogs = ({
                 keywords={blog.keywords}
                 thumbnailurl={blog.thumbnail}
               />
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {totalPages > 1 && (
-          <motion.div variants={revealVariants} className="flex justify-center pt-4">
+          <m.div variants={revealVariants} className="flex justify-center pt-4">
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
@@ -124,9 +124,9 @@ const Blogs = ({
                 </PaginationItem>
               </PaginationContent>
             </Pagination>
-          </motion.div>
+          </m.div>
         )}
-      </motion.div>
+      </m.div>
     </PageContainer>
   );
 };

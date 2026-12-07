@@ -2,7 +2,7 @@
 
 import { revealVariants, staggerVariants, VIEWPORT_ONCE } from "@/lib/motion";
 import type { Blog } from "content-collections";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Link from "next/link";
 import BlogCard from "../blog/BlogCard";
 import { SectionHeader } from "../layout/PageContainer";
@@ -10,7 +10,7 @@ import { Button } from "../ui/button";
 
 const Blogs = ({ blogs }: { blogs: Blog[] }) => {
   return (
-    <motion.section
+    <m.section
       aria-label="Blog"
       className="space-y-2"
       variants={staggerVariants}
@@ -18,13 +18,13 @@ const Blogs = ({ blogs }: { blogs: Blog[] }) => {
       whileInView="visible"
       viewport={VIEWPORT_ONCE}
     >
-      <motion.div variants={revealVariants}>
+      <m.div variants={revealVariants}>
         <SectionHeader title="Blog" />
-      </motion.div>
+      </m.div>
 
       <div className="divide-y divide-border/70">
         {blogs.map((blog) => (
-          <motion.div key={blog._meta.path} variants={revealVariants}>
+          <m.div key={blog._meta.path} variants={revealVariants}>
             <BlogCard
               id={blog._meta.path}
               name={blog.title}
@@ -33,16 +33,16 @@ const Blogs = ({ blogs }: { blogs: Blog[] }) => {
               date={blog.date.toISOString()}
               thumbnailurl={blog.thumbnail}
             />
-          </motion.div>
+          </m.div>
         ))}
       </div>
 
-      <motion.div variants={revealVariants} className="flex justify-center pt-2">
+      <m.div variants={revealVariants} className="flex justify-center pt-2">
         <Button asChild variant="outline" size="sm">
           <Link href="/blogs">Show all blogs</Link>
         </Button>
-      </motion.div>
-    </motion.section>
+      </m.div>
+    </m.section>
   );
 };
 

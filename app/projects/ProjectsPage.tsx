@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/pagination";
 import { projects } from "@/data/projects";
 import { revealVariants, staggerVariants } from "@/lib/motion";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useQueryState } from "nuqs";
 import { useEffect } from "react";
 
@@ -40,29 +40,29 @@ const ProjectsPage = ({ currentPage }: { currentPage: number }) => {
 
   return (
     <PageContainer className="flex-1" innerClassName="py-8 sm:py-10 space-y-8">
-      <motion.div
+      <m.div
         variants={staggerVariants}
         initial="hidden"
         animate="visible"
         className="space-y-6"
       >
-        <motion.div variants={revealVariants}>
+        <m.div variants={revealVariants}>
           <PageHeader
             title="Projects"
             description="Web apps, developer tools, and full-stack projects I've built."
           />
-        </motion.div>
+        </m.div>
 
         <div className="divide-y divide-border/70">
           {currentProjects.map((project) => (
-            <motion.div key={project.id} variants={revealVariants}>
+            <m.div key={project.id} variants={revealVariants}>
               <ProjectCard {...project} />
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {totalPages > 1 && (
-          <motion.div variants={revealVariants} className="flex justify-center pt-4">
+          <m.div variants={revealVariants} className="flex justify-center pt-4">
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
@@ -118,9 +118,9 @@ const ProjectsPage = ({ currentPage }: { currentPage: number }) => {
                 </PaginationItem>
               </PaginationContent>
             </Pagination>
-          </motion.div>
+          </m.div>
         )}
-      </motion.div>
+      </m.div>
     </PageContainer>
   );
 };

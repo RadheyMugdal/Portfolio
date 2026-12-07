@@ -1,7 +1,6 @@
 "use client";
 
 import { revealVariants, VIEWPORT_ONCE } from "@/lib/motion";
-import { getCalApi } from "@calcom/embed-react";
 import {
   IconArrowUpRight,
   IconCalendar,
@@ -9,7 +8,7 @@ import {
   IconCopy,
   IconSend,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import type React from "react";
@@ -30,8 +29,29 @@ const BookCall = () => {
   const boxRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
+  const [calReady, setCalReady] = useState(false);
+
+  // Only pull in the Cal.com embed once this section is close to the viewport.
   useEffect(() => {
+    const el = boxRef.current;
+    if (!el || calReady) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setCalReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [calReady]);
+
+  useEffect(() => {
+    if (!calReady) return;
     (async function () {
+      const { getCalApi } = await import("@calcom/embed-react");
       const cal = await getCalApi({ namespace: "quick-chat" });
       cal("ui", {
         theme: calTheme,
@@ -43,7 +63,7 @@ const BookCall = () => {
         layout: "month_view",
       });
     })();
-  }, [calTheme]);
+  }, [calReady, calTheme]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = boxRef.current;
@@ -61,7 +81,7 @@ const BookCall = () => {
   };
 
   return (
-    <motion.section
+    <m.section
       aria-label="Get in touch"
       variants={revealVariants}
       initial="hidden"
@@ -147,7 +167,7 @@ const BookCall = () => {
           </button>
         </div>
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 
