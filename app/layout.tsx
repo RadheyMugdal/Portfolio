@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
+import RoamingPet from "@/components/global/RoamingPet";
 import { Toaster } from "@/components/ui/sonner";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -125,6 +126,7 @@ export default function RootLayout({
             />
             <Footer />
             <Toaster />
+            <RoamingPet />
           </NuqsAdapter>
         </ThemeProvider>
         <GoogleTagManager gtmId="GTM-NM4664BQ" />
