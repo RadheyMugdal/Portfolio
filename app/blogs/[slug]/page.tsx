@@ -1,6 +1,7 @@
 import { BlogPostBody } from "@/components/blog/BlogPostBody";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { estimateReadingMinutes } from "@/lib/reading-time";
 import { IconArrowLeft, IconClock } from "@tabler/icons-react";
 import { allBlogs } from "content-collections";
 import { format } from "date-fns";
@@ -13,11 +14,6 @@ export const generateStaticParams = async () =>
 
 interface BlogPageParams {
   params: Promise<{ slug: string }>;
-}
-
-function estimateReadingMinutes(markdown: string): number {
-  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 200));
 }
 
 export const generateMetadata = async ({ params }: BlogPageParams) => {

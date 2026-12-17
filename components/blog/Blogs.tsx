@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/pagination";
 import { revealVariants, staggerVariants } from "@/lib/motion";
 import type { Blog } from "content-collections";
+import { estimateReadingMinutes } from "@/lib/reading-time";
 import { m } from "motion/react";
 import { useQueryState } from "nuqs";
 import BlogCard from "./BlogCard";
+import { BlogHoverPreview } from "./BlogHoverPreview";
 
 const BLOGS_PER_PAGE = 6;
 
@@ -54,20 +56,30 @@ const Blogs = ({
           />
         </m.div>
 
-        <div className="divide-y divide-border/70">
-          {currentBlogs.map((blog) => (
-            <m.div key={blog._meta.path} variants={revealVariants}>
-              <BlogCard
-                id={blog._meta.path}
-                date={blog.date.toISOString()}
-                name={blog.title}
-                description={blog.description}
-                keywords={blog.keywords}
-                thumbnailurl={blog.thumbnail}
-              />
-            </m.div>
-          ))}
-        </div>
+        <BlogHoverPreview
+          items={currentBlogs.map((blog) => ({
+            id: blog._meta.path,
+            image: blog.thumbnail,
+            title: blog.title,
+            tag: blog.keywords[0],
+            minutes: estimateReadingMinutes(blog.content),
+          }))}
+        >
+          <div className="divide-y divide-border/70">
+            {currentBlogs.map((blog) => (
+              <m.div key={blog._meta.path} variants={revealVariants}>
+                <BlogCard
+                  id={blog._meta.path}
+                  date={blog.date.toISOString()}
+                  name={blog.title}
+                  description={blog.description}
+                  keywords={blog.keywords}
+                  thumbnailurl={blog.thumbnail}
+                />
+              </m.div>
+            ))}
+          </div>
+        </BlogHoverPreview>
 
         {totalPages > 1 && (
           <m.div variants={revealVariants} className="flex justify-center pt-4">

@@ -15,7 +15,7 @@ const BlogCard = ({ id, name, description, date }: Props) => {
   const formattedDate = date ? format(new Date(date), "MMMM d, yyyy") : null;
 
   return (
-    <article className="group py-4">
+    <article className="group py-4" data-preview-id={id}>
       <Link
         href={`/blogs/${id}`}
         className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4"

@@ -4,8 +4,8 @@ date: 2026-12-17
 description: AI agents ship working UI that all looks the same. Here's how I layer four agent skills — frontend-design, Impeccable, Taste Skill and Emil Kowalski's skills — to get interfaces that look designed, not generated.
 thumbnail: /blogs/ai-ui-skills/thumbnail.png
 keywords:
-  - AI
   - Agent Skills
+  - AI
   - Claude Code
   - UI Design
   - Frontend Development
